@@ -152,12 +152,12 @@ export default function AddActivityModal({
     >
       <form onSubmit={handleSubmit}>
 
-        <div className="space-y-5 px-6 py-5">
+        <div className="vf-dialog-body">
 
           {error && (
             <p
               role="alert"
-              className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-negative"
+              className="vf-error"
             >
               {error}
             </p>
@@ -310,7 +310,7 @@ export default function AddActivityModal({
 
         </div>
 
-        <footer className="flex justify-end gap-2 border-t border-line bg-zinc-50/60 px-6 py-4">
+        <footer className="vf-dialog-actions">
 
           <button
             type="button"

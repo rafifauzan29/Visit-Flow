@@ -1,27 +1,22 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
+import { AlertCircle, CalendarDays, ChevronRight, LayoutDashboard, ListChecks, LoaderCircle, LogOut } from 'lucide-react'
 
-import {
-  Route,
-  LogOut,
-  LoaderCircle,
-  AlertCircle,
-} from 'lucide-react'
-
+import BrandMark from '../components/BrandMark'
 import Modal from '../components/Modal'
 import { useAuth } from '../hooks/useAuth'
 import { getInitials } from '../utils/format'
 import { getErrorMessage } from '../utils/error'
 
-interface DashboardLayoutProps {
-  children: ReactNode
-}
+const dateFormatter = new Intl.DateTimeFormat('id-ID', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+})
 
-export default function DashboardLayout({
-  children,
-}: DashboardLayoutProps) {
+export default function DashboardLayout({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth()
-
   const [showLogoutModal, setShowLogoutModal] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -31,190 +26,108 @@ export default function DashboardLayout({
     setShowLogoutModal(true)
   }
 
-  function closeLogoutModal() {
-    if (busy) return
-
-    setShowLogoutModal(false)
-    setError(null)
-  }
-
   async function handleLogout() {
     if (busy) return
-
     setBusy(true)
     setError(null)
 
     try {
       await logout()
-      setShowLogoutModal(false)
     } catch (error) {
-      setError(
-        getErrorMessage(error, 'Gagal keluar dari akun.'),
-      )
+      setError(getErrorMessage(error, 'Gagal keluar dari akun.'))
     } finally {
       setBusy(false)
     }
   }
 
+  const account = (
+    <div className="dashboard-account">
+      <span className="dashboard-avatar" aria-hidden="true">{getInitials(user?.name ?? 'Pengguna')}</span>
+      <div className="min-w-0">
+        <p className="dashboard-account-name">{user?.name}</p>
+        <p className="dashboard-account-email">{user?.email}</p>
+      </div>
+    </div>
+  )
+
   return (
-    <div className="min-h-screen bg-canvas">
+    <div className="dashboard-shell">
+      <a className="dashboard-skip" href="#konten">Lewati ke konten</a>
+      <aside className="dashboard-sidebar">
+        <BrandMark />
+        <nav aria-label="Navigasi kunjungan" className="dashboard-nav">
+          <a href="#ringkasan">
+            <LayoutDashboard size={18} aria-hidden="true" /> Ringkasan
+          </a>
+          <a href="#daftar-kunjungan">
+            <ListChecks size={19} aria-hidden="true" /> Daftar kunjungan
+          </a>
+        </nav>
 
-      <header className="sticky top-0 z-20 border-b border-line bg-white">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8">
+        <div className="dashboard-sidebar-footer">
+          {account}
+          <button type="button" className="dashboard-logout" onClick={openLogoutModal}>
+            <LogOut size={17} aria-hidden="true" /> Keluar dari akun
+          </button>
+        </div>
+      </aside>
 
-          {/* Identitas produk */}
-          <div className="flex min-w-0 items-center gap-5">
-
-            <div className="flex shrink-0 items-center gap-2.5">
-              <div className="flex size-8 items-center justify-center rounded-md bg-product text-white">
-                <Route size={19} strokeWidth={1.8} />
-              </div>
-
-              <span className="text-sm font-semibold tracking-tight">
-                Visit Flow
-              </span>
+      <div className="dashboard-workspace">
+        <header className="dashboard-topbar">
+          <div className="dashboard-topbar-inner">
+            <div className="dashboard-mobile-brand"><BrandMark /></div>
+            <div className="dashboard-breadcrumb">
+              <span>Ruang kerja</span>
+              <ChevronRight size={14} aria-hidden="true" />
+              <strong>Kunjungan</strong>
             </div>
-
-            <div
-              aria-hidden="true"
-              className="hidden h-6 w-px bg-line sm:block"
-            />
-
-            <span
-              aria-current="page"
-              className="hidden text-sm text-muted sm:block"
-            >
-              Kunjungan
+            <span className="dashboard-date">
+              <CalendarDays size={17} aria-hidden="true" />
+              {dateFormatter.format(new Date())}
             </span>
-
-          </div>
-
-          {/* Informasi akun */}
-          <div className="flex items-center gap-3 sm:gap-5">
-
-            <div className="hidden items-center gap-2.5 md:flex">
-
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-product">
-                {getInitials(user?.name ?? 'Pengguna')}
-              </div>
-
-              <div className="min-w-0">
-                <p className="max-w-40 truncate text-xs font-medium">
-                  {user?.name}
-                </p>
-
-                <p className="mt-0.5 max-w-48 truncate text-[11px] text-muted">
-                  {user?.email}
-                </p>
-              </div>
-
-            </div>
-
             <button
               type="button"
-              onClick={openLogoutModal}
               aria-label="Keluar dari akun"
-              className="vf-button"
+              className="vf-icon-button dashboard-mobile-logout"
+              onClick={openLogoutModal}
             >
-              <LogOut size={15} strokeWidth={1.8} />
-
-              <span>Keluar</span>
+              <LogOut size={19} aria-hidden="true" />
             </button>
-
           </div>
+        </header>
 
-        </div>
-      </header>
+        <main id="konten" tabIndex={-1} className="dashboard-content">
+          {children}
+        </main>
+      </div>
 
-      <main className="mx-auto max-w-[1440px] px-4 py-7 sm:px-8 sm:py-8">
-        {children}
-      </main>
-
-      {/* Konfirmasi keluar */}
       {showLogoutModal && (
         <Modal
           title="Keluar dari akun?"
           description="Anda perlu masuk kembali untuk mengakses ruang kerja."
           busy={busy}
-          onClose={closeLogoutModal}
+          onClose={() => setShowLogoutModal(false)}
         >
-
-          <div className="space-y-4 px-6 py-5">
-
+          <div className="vf-dialog-body">
             {error && (
-              <div
-                role="alert"
-                className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-negative"
-              >
-                <AlertCircle
-                  size={17}
-                  className="mt-0.5 shrink-0"
-                />
-
-                <p>{error}</p>
+              <div role="alert" className="vf-error">
+                <AlertCircle size={17} aria-hidden="true" /> {error}
               </div>
             )}
-
-            <div className="flex items-center gap-3 rounded-md border border-line bg-canvas p-3">
-
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-sm font-semibold text-product">
-                {getInitials(user?.name ?? 'Pengguna')}
-              </div>
-
-              <div className="min-w-0">
-
-                <p className="truncate text-sm font-medium">
-                  {user?.name}
-                </p>
-
-                <p className="mt-0.5 truncate text-xs text-muted">
-                  {user?.email}
-                </p>
-
-              </div>
-
-            </div>
-
-            <p className="text-sm leading-relaxed text-muted">
-              Data kunjungan yang telah disimpan tidak akan terhapus.
-            </p>
-
+            <div className="dashboard-account-preview">{account}</div>
           </div>
 
-          <footer className="flex justify-end gap-2 border-t border-line bg-zinc-50/60 px-6 py-4">
-
-            <button
-              type="button"
-              disabled={busy}
-              onClick={closeLogoutModal}
-              className="vf-button"
-            >
+          <footer className="vf-dialog-actions">
+            <button type="button" className="vf-button" disabled={busy} onClick={() => setShowLogoutModal(false)}>
               Batal
             </button>
-
-            <button
-              type="button"
-              disabled={busy}
-              onClick={handleLogout}
-              className="vf-button vf-button-primary"
-            >
-              {busy ? (
-                <LoaderCircle
-                  size={15}
-                  className="animate-spin"
-                />
-              ) : (
-                <LogOut size={15} />
-              )}
-
+            <button type="button" className="vf-button vf-button-primary" disabled={busy} onClick={handleLogout}>
+              {busy && <LoaderCircle size={16} className="animate-spin" aria-hidden="true" />}
               {busy ? 'Sedang keluar...' : 'Ya, keluar'}
             </button>
-
           </footer>
-
         </Modal>
       )}
-
     </div>
   )
 }

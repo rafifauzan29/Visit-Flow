@@ -1,107 +1,50 @@
+import { CalendarDays, CircleCheck, Clock3 } from 'lucide-react'
 import type { ActivitySummary as Summary } from '../types'
 
 interface ActivitySummaryProps {
-  summary: Summary
+  summary: Summary | null
+  isLoading: boolean
+  hasFilters: boolean
 }
 
-export default function ActivitySummary({
-  summary,
-}: ActivitySummaryProps) {
-  const completion = summary.total > 0
-    ? Math.round((summary.visited / summary.total) * 100)
-    : 0
-
+export default function ActivitySummary({ summary, isLoading, hasFilters }: ActivitySummaryProps) {
+  const completion = summary?.total ? Math.round((summary.visited / summary.total) * 100) : 0
   const items = [
-    {
-      label: 'Total kunjungan',
-      value: summary.total,
-      color: 'text-ink',
-      dot: null,
-    },
-    {
-      label: 'Sudah dikunjungi',
-      value: summary.visited,
-      color: 'text-positive',
-      dot: 'bg-positive',
-    },
-    {
-      label: 'Belum dikunjungi',
-      value: summary.not_visited,
-      color: 'text-pending',
-      dot: 'bg-pending',
-    },
+    { label: 'Total kunjungan', value: summary?.total, icon: CalendarDays, tone: 'blue' },
+    { label: 'Sudah dikunjungi', value: summary?.visited, icon: CircleCheck, tone: 'green' },
+    { label: 'Belum dikunjungi', value: summary?.not_visited, icon: Clock3, tone: 'amber' },
   ]
 
   return (
-    <section
-      aria-label="Ringkasan hasil kunjungan"
-      className="grid grid-cols-2 overflow-hidden rounded-lg border border-line bg-white lg:grid-cols-4"
-    >
-
-      {items.map((item, index) => (
-        <div
-          key={item.label}
-          className={`min-w-0 border-line px-4 py-5 sm:px-6 ${
-            index < 2 ? 'border-b lg:border-b-0' : ''
-          } ${
-            index === 0 || index === 2
-              ? 'border-r'
-              : 'lg:border-r'
-          }`}
-        >
-
-          <div className="flex items-center gap-2">
-
-            {item.dot && (
-              <span
-                aria-hidden="true"
-                className={`size-2 shrink-0 rounded-full ${item.dot}`}
-              />
-            )}
-
-            <p className="text-xs font-medium text-muted sm:text-sm">
-              {item.label}
-            </p>
-
-          </div>
-
-          <p
-            className={`mt-3 text-[28px] font-semibold leading-none tracking-tight tabular-nums ${item.color}`}
-          >
-            {item.value}
-          </p>
-
-        </div>
-      ))}
-
-      <div className="min-w-0 px-4 py-5 sm:px-6">
-
-        <p className="text-xs font-medium text-muted sm:text-sm">
-          Tingkat penyelesaian
-        </p>
-
-        <p className="mt-3 text-[28px] font-semibold leading-none tracking-tight tabular-nums text-ink">
-          {summary.total > 0 ? `${completion}%` : '—'}
-        </p>
-
-        <div
-          role="progressbar"
-          aria-label="Persentase kunjungan selesai"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={completion}
-          className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-100"
-        >
-
-          <div
-            className="h-full rounded-full bg-positive transition-[width] duration-300"
-            style={{ width: `${completion}%` }}
-          />
-
-        </div>
-
+    <section className="summary-section" aria-labelledby="summary-title" aria-busy={isLoading}>
+      <div className="summary-heading">
+        <h2 id="summary-title">Ringkasan kunjungan</h2>
+        {hasFilters && <p>Sesuai filter aktif</p>}
       </div>
+      <div className="summary-grid">
+        {items.map(({ label, value, icon: Icon, tone }) => (
+          <div key={label} className="summary-card">
+            <span className={`vf-tile vf-tile-${tone}`} aria-hidden="true"><Icon size={19} /></span>
+            <div className="summary-card-data">
+              <p>{label}</p>
+              <strong>{value?.toLocaleString('id-ID') ?? '—'}</strong>
+            </div>
+          </div>
+        ))}
 
+        <div className="summary-card summary-progress-card">
+          <div className="summary-progress-heading">
+            <p>Tingkat penyelesaian</p>
+            <strong>{summary?.total ? `${completion}%` : '—'}</strong>
+          </div>
+          <progress
+            className="summary-progress"
+            aria-label="Persentase kunjungan selesai"
+            max={100}
+            value={completion}
+          />
+        </div>
+      </div>
     </section>
   )
 }
