@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react'
+
 import {
   BrowserRouter,
   Routes,
@@ -9,7 +11,11 @@ import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './layouts/ProtectedRoute'
 
 import LoginPage from './pages/LoginPage'
-import DashboardPage from './pages/DashboardPage'
+import ActivitySkeleton from './components/ActivitySkeleton'
+
+const DashboardPage = lazy(
+  () => import('./pages/DashboardPage'),
+)
 
 function App() {
   return (
@@ -30,7 +36,17 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route
               path="/dashboard"
-              element={<DashboardPage />}
+              element={
+                <Suspense
+                  fallback={
+                    <main className="mx-auto max-w-[1600px] px-4 py-10 sm:px-8">
+                      <ActivitySkeleton />
+                    </main>
+                  }
+                >
+                  <DashboardPage />
+                </Suspense>
+              }
             />
           </Route>
 

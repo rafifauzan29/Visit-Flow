@@ -48,8 +48,7 @@ export default function LoginPage() {
   }
 
   const inputClass =
-    'h-11 w-full rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-zinc-400 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 disabled:bg-zinc-100'
-
+    'h-11 w-full rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-zinc-400 transition-colors disabled:bg-zinc-100'
   return (
     <div className="flex min-h-screen flex-col bg-[#fafafa]">
 
