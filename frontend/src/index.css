@@ -23,6 +23,10 @@
   --color-positive: #15803d;
   --color-pending: #b45309;
   --color-negative: #dc2626;
+
+  --color-product: #142a45;
+  --color-canvas: #f3f5f7;
+  --color-line: #dce2e9;
 }
 
 /* Global styles */
@@ -186,6 +190,7 @@ dialog::backdrop {
 /* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

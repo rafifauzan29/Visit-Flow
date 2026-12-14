@@ -117,27 +117,6 @@ export default function DashboardPage() {
       {/* Judul halaman */}
       <div className="mb-7">
 
-        <nav
-          aria-label="Lokasi halaman"
-          className="mb-4 flex items-center gap-2 text-xs text-muted"
-        >
-          <span>Ruang kerja</span>
-
-          <span
-            aria-hidden="true"
-            className="text-zinc-300"
-          >
-            /
-          </span>
-
-          <span
-            aria-current="page"
-            className="font-medium text-ink"
-          >
-            Kunjungan
-          </span>
-        </nav>
-
         <div className="flex flex-wrap items-center justify-between gap-4">
 
           <div>
@@ -173,112 +152,115 @@ export default function DashboardPage() {
         />
       )}
 
-      {/* Filter kunjungan */}
-      <section
-        aria-label="Filter kunjungan"
-        className="mb-6 rounded-lg border border-line bg-white p-4 sm:p-5"
-      >
-        <ActivityFilters onApply={setFilters} />
-      </section>
+      {/* Ringkasan berdasarkan hasil filter */}
+      {!isLoading && !error && summary && (
+        <div className="mb-6">
+          <ActivitySummary summary={summary} />
 
-      {/* Pemuatan data, kesalahan, dan konten utama */}
-      {isLoading ? (
-
-        <ActivitySkeleton />
-
-      ) : error ? (
-
-        <div
-          role="alert"
-          className="flex min-h-64 flex-col items-center justify-center rounded-lg border border-line bg-white px-6 py-10 text-center"
-        >
-
-          <div className="flex size-11 items-center justify-center rounded-lg border border-line bg-zinc-50 text-muted">
-            <AlertCircle
-              size={22}
-              strokeWidth={1.7}
-            />
-          </div>
-
-          <h2 className="mt-4 text-sm font-semibold text-ink">
-            Gagal memuat kunjungan
-          </h2>
-
-          <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
-            {error}
+          <p className="mt-2 text-xs text-muted">
+            Ringkasan berdasarkan hasil filter yang diterapkan.
           </p>
-
-          <div className="mt-5 flex flex-wrap justify-center gap-2">
-
-            <button
-              type="button"
-              onClick={refresh}
-              className="vf-button"
-            >
-              <RefreshCw size={15} />
-              Coba lagi
-            </button>
-
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className="vf-button"
-            >
-              Muat ulang sesi
-            </button>
-
-          </div>
-
         </div>
+      )}
 
-      ) : (
+      {/* Ruang kerja kunjungan */}
+      <section
+        aria-label="Daftar kunjungan"
+        className="overflow-hidden rounded-lg border border-line bg-white"
+      >
 
-        <div className="space-y-7">
+        <div className="border-b border-line p-4 sm:p-5">
 
-          {/* Ringkasan kunjungan */}
-          {summary && (
-            <ActivitySummary summary={summary} />
-          )}
+          <div className="mb-4 flex items-center justify-between gap-3">
 
-          {/* Daftar kunjungan */}
-          <section aria-label="Daftar kunjungan">
+            <div>
+              <h2 className="text-base font-semibold text-ink">
+                Daftar kunjungan
+              </h2>
 
-            <div className="mb-3 flex items-center justify-between gap-3">
+              <p className="mt-1 text-xs text-muted">
+                {hasFilters
+                  ? 'Menampilkan hasil penyaringan.'
+                  : 'Rencana dan riwayat kunjungan sales.'}
+              </p>
+            </div>
 
-              <div>
-                <h2 className="text-base font-semibold text-ink">
-                  {hasFilters
-                    ? 'Hasil penyaringan'
-                    : 'Semua kunjungan'}
-                </h2>
-
-                <p className="mt-1 text-xs text-muted">
-                  {hasFilters
-                    ? 'Menampilkan kunjungan sesuai filter yang diterapkan.'
-                    : 'Daftar rencana dan riwayat kunjungan sales.'}
-                </p>
-              </div>
-
+            {!isLoading && !error && (
               <p
                 aria-live="polite"
                 className="shrink-0 text-xs tabular-nums text-muted"
               >
                 {activities.length} hasil
               </p>
+            )}
 
-            </div>
+          </div>
 
-            <ActivityTable
-              activities={activities}
-              hasFilters={hasFilters}
-              onChangeStatus={handleChangeStatus}
-            />
-
-          </section>
+          <ActivityFilters onApply={setFilters} />
 
         </div>
 
-      )}
+        {isLoading ? (
+
+          <div className="p-4 sm:p-5">
+            <ActivitySkeleton />
+          </div>
+
+        ) : error ? (
+
+          <div
+            role="alert"
+            className="flex min-h-64 flex-col items-center justify-center px-6 py-10 text-center"
+          >
+
+            <AlertCircle
+              size={25}
+              strokeWidth={1.7}
+              className="text-muted"
+            />
+
+            <h3 className="mt-4 text-sm font-semibold">
+              Gagal memuat kunjungan
+            </h3>
+
+            <p className="mt-2 max-w-sm text-sm text-muted">
+              {error}
+            </p>
+
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
+
+              <button
+                type="button"
+                onClick={refresh}
+                className="vf-button"
+              >
+                <RefreshCw size={15} />
+                Coba lagi
+              </button>
+
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="vf-button"
+              >
+                Muat ulang sesi
+              </button>
+
+            </div>
+
+          </div>
+
+        ) : (
+
+          <ActivityTable
+            activities={activities}
+            hasFilters={hasFilters}
+            onChangeStatus={handleChangeStatus}
+          />
+
+        )}
+
+      </section>
 
       {/* Dialog tambah kunjungan */}
       {showAddModal && (
@@ -343,19 +325,17 @@ export default function DashboardPage() {
 
                   <span
                     aria-hidden="true"
-                    className={`size-2 shrink-0 rounded-full ${
-                      selectedActivity.status === 'VISITED'
+                    className={`size-2 shrink-0 rounded-full ${selectedActivity.status === 'VISITED'
                         ? 'bg-positive'
                         : 'bg-pending'
-                    }`}
+                      }`}
                   />
 
                   <p
-                    className={`text-sm font-medium ${
-                      selectedActivity.status === 'VISITED'
+                    className={`text-sm font-medium ${selectedActivity.status === 'VISITED'
                         ? 'text-positive'
                         : 'text-pending'
-                    }`}
+                      }`}
                   >
                     {selectedActivity.status === 'VISITED'
                       ? 'Sudah dikunjungi'
@@ -376,19 +356,17 @@ export default function DashboardPage() {
 
                   <span
                     aria-hidden="true"
-                    className={`size-2 shrink-0 rounded-full ${
-                      nextStatus === 'VISITED'
+                    className={`size-2 shrink-0 rounded-full ${nextStatus === 'VISITED'
                         ? 'bg-positive'
                         : 'bg-pending'
-                    }`}
+                      }`}
                   />
 
                   <p
-                    className={`text-sm font-medium ${
-                      nextStatus === 'VISITED'
+                    className={`text-sm font-medium ${nextStatus === 'VISITED'
                         ? 'text-positive'
                         : 'text-pending'
-                    }`}
+                      }`}
                   >
                     {nextStatus === 'VISITED'
                       ? 'Sudah dikunjungi'

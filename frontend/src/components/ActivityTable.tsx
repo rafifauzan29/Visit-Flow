@@ -42,11 +42,11 @@ export default function ActivityTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-line bg-white">
+    <div className="bg-white">
 
       <div className="overflow-x-auto">
 
-        <table className="w-full min-w-[980px] border-collapse text-left text-[13px]">
+        <table className="w-full min-w-[1020px] border-collapse text-left text-[13px]">
 
           <thead className="border-b border-line bg-zinc-50 text-muted">
             <tr>
@@ -77,14 +77,14 @@ export default function ActivityTable({
               return (
                 <tr
                   key={activity.id}
-                  className="transition-colors hover:bg-zinc-50/80"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-line bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-brand"
                 >
                   <td className="min-w-56 px-5 py-4">
                     <p className="font-medium text-ink">
                       {activity.entity.name}
                     </p>
 
-                    <p className="mt-1 text-xs text-muted">
+                    <p className="mt-0.5 text-xs text-muted">
                       {activity.entity.type}
                     </p>
                   </td>
@@ -109,11 +109,10 @@ export default function ActivityTable({
                     <div className="flex items-center gap-2">
                       <span
                         aria-hidden="true"
-                        className={`size-1.5 rounded-full ${
-                          visited
-                            ? 'bg-positive'
-                            : 'bg-pending'
-                        }`}
+                        className={`size-1.5 rounded-full ${visited
+                          ? 'bg-positive'
+                          : 'bg-pending'
+                          }`}
                       />
 
                       <span
