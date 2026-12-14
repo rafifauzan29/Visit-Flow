@@ -2,11 +2,11 @@ export default function ActivitySkeleton() {
   return (
     <div
       role="status"
-      aria-label="Loading visit activities"
+      aria-label="Memuat aktivitas kunjungan"
       className="space-y-6"
     >
       <span className="sr-only">
-        Loading visit activities...
+        Memuat aktivitas kunjungan...
       </span>
 
       <div

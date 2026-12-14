@@ -27,14 +27,14 @@ export default function ActivityTable({
 
         <h3 className="text-sm font-semibold">
           {hasFilters
-            ? 'No matching activities'
-            : 'No visit activities yet'}
+            ? 'Tidak ada kunjungan yang sesuai'
+            : 'Belum ada aktivitas kunjungan'}
         </h3>
 
         <p className="mt-2 max-w-xs text-sm text-muted">
           {hasFilters
-            ? 'Try adjusting your search or filters.'
-            : 'Create your first visit plan to get started.'}
+            ? 'Coba sesuaikan pencarian atau filter.'
+            : 'Tambahkan rencana kunjungan pertama untuk memulai.'}
         </p>
 
       </div>
@@ -51,13 +51,13 @@ export default function ActivityTable({
           <thead className="border-b border-line bg-zinc-50 text-muted">
             <tr>
               {[
-                'Entity name',
-                'Segment',
-                'Region',
-                'Visit date',
+                'Nama entitas',
+                'Segmen',
+                'Wilayah',
+                'Tanggal kunjungan',
                 'Sales',
                 'Status',
-                'Action',
+                'Aksi',
               ].map((heading) => (
                 <th
                   key={heading}
@@ -123,7 +123,7 @@ export default function ActivityTable({
                             : 'text-pending'
                         }
                       >
-                        {visited ? 'Visited' : 'Not visited'}
+                        {visited ? 'Sudah dikunjungi' : 'Belum dikunjungi'}
                       </span>
                     </div>
                   </td>
@@ -132,11 +132,11 @@ export default function ActivityTable({
                     <button
                       type="button"
                       onClick={() => onChangeStatus(activity)}
-                      aria-label={`Change status for ${activity.entity.name}`}
+                      aria-label={`Ubah status untuk ${activity.entity.name}`}
                       className="inline-flex items-center gap-1.5 whitespace-nowrap rounded px-1 py-1 text-xs font-medium text-brand hover:bg-blue-50"
                     >
                       <ArrowLeftRight size={13} />
-                      Change
+                      Ubah
                     </button>
                   </td>
 
@@ -149,7 +149,7 @@ export default function ActivityTable({
       </div>
 
       <footer className="border-t border-line px-5 py-3 text-xs text-muted">
-        Showing {activities.length} {activities.length === 1 ? 'activity' : 'activities'}
+        Menampilkan {activities.length} kunjungan
       </footer>
 
     </div>

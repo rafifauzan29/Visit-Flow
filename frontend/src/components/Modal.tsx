@@ -70,7 +70,7 @@ export default function Modal({
 
         <button
           type="button"
-          aria-label="Close dialog"
+          aria-label="Tutup dialog"
           disabled={busy}
           onClick={onClose}
           className="rounded-md p-1.5 text-muted hover:bg-zinc-100 hover:text-ink disabled:opacity-40"

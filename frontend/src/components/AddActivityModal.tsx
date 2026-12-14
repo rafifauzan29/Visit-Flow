@@ -118,7 +118,7 @@ export default function AddActivityModal({
     if (busy) return
 
     if (!segment || !entityId || !visitDate) {
-      setError('Please complete all required fields.')
+      setError('Lengkapi seluruh kolom yang wajib diisi.')
       return
     }
 
@@ -136,7 +136,7 @@ export default function AddActivityModal({
       onCreated()
     } catch (error) {
       setError(
-        getErrorMessage(error, 'Unable to create visit.'),
+        getErrorMessage(error, 'Gagal menambahkan kunjungan.'),
       )
     } finally {
       setBusy(false)
@@ -145,8 +145,8 @@ export default function AddActivityModal({
 
   return (
     <Modal
-      title="New visit"
-      description="Create a new sales visit plan."
+      title="Tambah kunjungan"
+      description="Lengkapi informasi rencana kunjungan sales."
       busy={busy}
       onClose={onClose}
     >
@@ -165,7 +165,7 @@ export default function AddActivityModal({
 
           <div>
             <label htmlFor="new-segment" className="vf-label">
-              Segment *
+              Segmen *
             </label>
 
             <select
@@ -180,21 +180,21 @@ export default function AddActivityModal({
               }}
               className="vf-input"
             >
-              <option value="">Select segment</option>
-              <option value="B2B">B2B — Business</option>
-              <option value="B2G">B2G — Government</option>
+              <option value="">Pilih segmen</option>
+              <option value="B2B">B2B — Bisnis</option>
+              <option value="B2G">B2G — Pemerintah</option>
             </select>
           </div>
 
           <div>
             <label htmlFor="entity-search" className="vf-label">
-              Search entity
+              Cari entitas
             </label>
 
             <input
               id="entity-search"
               type="search"
-              placeholder="Search by entity name..."
+              placeholder="Cari berdasarkan nama entitas..."
               disabled={!segment || busy}
               value={search}
               onChange={(event) => {
@@ -208,7 +208,7 @@ export default function AddActivityModal({
               htmlFor="new-entity"
               className="vf-label mt-3"
             >
-              Entity *
+              Entitas *
             </label>
 
             <select
@@ -223,12 +223,12 @@ export default function AddActivityModal({
             >
               <option value="">
                 {!segment
-                  ? 'Select a segment first'
+                  ? 'Pilih segmen terlebih dahulu'
                   : isLoading
-                    ? 'Loading entities...'
+                    ? 'Memuat entitas...'
                     : entities.length === 0
-                      ? 'No entities found'
-                      : 'Select entity'}
+                      ? 'Entitas tidak ditemukan'
+                      : 'Pilih entitas'}
               </option>
 
               {entities.map((entity) => (
@@ -240,13 +240,13 @@ export default function AddActivityModal({
 
             {isLoading && (
               <p role="status" className="mt-2 text-xs text-muted">
-                Searching entities...
+                Mencari entitas...
               </p>
             )}
 
             {source === 'history' && (
               <p className="mt-2 text-xs text-muted">
-                Showing entities from your previous visits.
+                Menampilkan entitas dari riwayat kunjungan sebelumnya.
               </p>
             )}
 
@@ -261,7 +261,7 @@ export default function AddActivityModal({
                   }
                   className="ml-2 font-medium underline"
                 >
-                  Retry
+                  Coba lagi
                 </button>
               </div>
             )}
@@ -269,7 +269,7 @@ export default function AddActivityModal({
 
           <div>
             <label htmlFor="new-date" className="vf-label">
-              Visit date *
+              Tanggal kunjungan *
             </label>
 
             <input
@@ -287,7 +287,7 @@ export default function AddActivityModal({
 
           <div>
             <label htmlFor="new-sales" className="vf-label">
-              Sales name
+              Nama sales
             </label>
 
             <input
@@ -295,7 +295,7 @@ export default function AddActivityModal({
               type="text"
               maxLength={255}
               disabled={busy}
-              placeholder="Leave blank to use your name"
+              placeholder="Kosongkan untuk menggunakan nama akun Anda"
               value={salesName}
               onChange={(event) =>
                 setSalesName(event.target.value)
@@ -305,7 +305,7 @@ export default function AddActivityModal({
           </div>
 
           <p className="text-xs text-muted">
-            New visits are initially marked as Not visited.
+            Kunjungan baru otomatis berstatus belum dikunjungi.
           </p>
 
         </div>
@@ -318,7 +318,7 @@ export default function AddActivityModal({
             onClick={onClose}
             className="vf-button"
           >
-            Cancel
+            Batal
           </button>
 
           <button
@@ -339,7 +339,7 @@ export default function AddActivityModal({
               />
             )}
 
-            {busy ? 'Creating...' : 'Create visit'}
+            {busy ? 'Menyimpan...' : 'Simpan kunjungan'}
           </button>
 
         </footer>

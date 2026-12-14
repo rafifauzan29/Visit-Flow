@@ -27,7 +27,7 @@ export default function ActivityFilters({
       draft.to &&
       draft.from > draft.to
     ) {
-      setError('End date cannot be before start date.')
+      setError('Tanggal akhir tidak boleh sebelum tanggal awal.')
       return
     }
 
@@ -52,7 +52,7 @@ export default function ActivityFilters({
 
         <div className="min-w-52 flex-1">
           <label htmlFor="activity-search" className="vf-label">
-            Search
+            Pencarian
           </label>
 
           <div className="relative">
@@ -64,7 +64,7 @@ export default function ActivityFilters({
             <input
               id="activity-search"
               type="search"
-              placeholder="Search entity name..."
+              placeholder="Cari nama entitas..."
               value={draft.search ?? ''}
               onChange={(event) =>
                 setDraft({
@@ -79,7 +79,7 @@ export default function ActivityFilters({
 
         <div className="w-full sm:w-36">
           <label htmlFor="filter-segment" className="vf-label">
-            Segment
+            Segmen
           </label>
 
           <select
@@ -94,7 +94,7 @@ export default function ActivityFilters({
             }
             className="vf-input"
           >
-            <option value="">All segments</option>
+            <option value="">Semua segmen</option>
             <option value="B2B">B2B</option>
             <option value="B2G">B2G</option>
           </select>
@@ -117,15 +117,15 @@ export default function ActivityFilters({
             }
             className="vf-input"
           >
-            <option value="">All statuses</option>
-            <option value="VISITED">Visited</option>
-            <option value="NOT_VISITED">Not visited</option>
+            <option value="">Semua status</option>
+            <option value="VISITED">Sudah dikunjungi</option>
+            <option value="NOT_VISITED">Belum dikunjungi</option>
           </select>
         </div>
 
         <div className="w-full sm:w-40">
           <label htmlFor="filter-from" className="vf-label">
-            From
+            Dari tanggal
           </label>
 
           <input
@@ -144,7 +144,7 @@ export default function ActivityFilters({
 
         <div className="w-full sm:w-40">
           <label htmlFor="filter-to" className="vf-label">
-            To
+            Sampai tanggal
           </label>
 
           <input
@@ -163,7 +163,7 @@ export default function ActivityFilters({
 
         <button type="submit" className="vf-button">
           <ListFilter size={15} />
-          Apply
+          Terapkan
         </button>
 
         <button
@@ -171,7 +171,7 @@ export default function ActivityFilters({
           onClick={handleReset}
           className="min-h-9 px-2 text-sm font-medium text-muted hover:text-ink"
         >
-          Reset
+          Atur ulang
         </button>
 
       </div>

@@ -24,7 +24,7 @@ export default function ProtectedRoute({
             className="animate-spin"
           />
 
-          Checking session...
+          Memeriksa sesi...
         </div>
       </main>
     )
@@ -35,7 +35,7 @@ export default function ProtectedRoute({
       <main className="flex min-h-screen items-center justify-center bg-canvas p-6">
         <div className="w-full max-w-sm text-center">
           <h1 className="text-lg font-semibold text-ink">
-            Unable to connect
+            Tidak dapat terhubung
           </h1>
 
           <p className="mt-2 text-sm text-muted">
@@ -47,7 +47,7 @@ export default function ProtectedRoute({
             onClick={() => window.location.reload()}
             className="mt-5 rounded-md bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-hover"
           >
-            Try again
+            Coba lagi
           </button>
         </div>
       </main>

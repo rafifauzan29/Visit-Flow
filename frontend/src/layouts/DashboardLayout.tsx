@@ -31,7 +31,7 @@ export default function DashboardLayout({
       await logout()
     } catch (error) {
       setError(
-        getErrorMessage(error, 'Unable to sign out.'),
+        getErrorMessage(error, 'Gagal keluar.'),
       )
     } finally {
       setBusy(false)
@@ -58,14 +58,14 @@ export default function DashboardLayout({
             </div>
 
             <nav
-              aria-label="Main navigation"
+              aria-label="Navigasi utama"
               className="hidden h-full sm:flex"
             >
               <span
                 aria-current="page"
                 className="flex h-full items-center border-b-2 border-ink px-1 text-[13px] font-medium"
               >
-                Activities
+                Kunjungan
               </span>
             </nav>
           </div>
@@ -74,7 +74,7 @@ export default function DashboardLayout({
 
             <div className="hidden items-center gap-2.5 md:flex">
               <div className="flex size-8 items-center justify-center rounded-full bg-zinc-100 text-[11px] font-semibold text-zinc-600">
-                {getInitials(user?.name ?? 'User')}
+                {getInitials(user?.name ?? 'Pengguna')}
               </div>
 
               <div>
@@ -92,8 +92,8 @@ export default function DashboardLayout({
               type="button"
               onClick={handleLogout}
               disabled={busy}
-              aria-label="Sign out"
-              title="Sign out"
+              aria-label="Keluar"
+              title="Keluar"
               className="vf-button"
             >
               {busy ? (
@@ -106,7 +106,7 @@ export default function DashboardLayout({
               )}
 
               <span className="hidden sm:inline">
-                Sign out
+                Keluar
               </span>
             </button>
 

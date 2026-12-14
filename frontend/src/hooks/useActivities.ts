@@ -47,7 +47,7 @@ export function useActivities(filters: ActivityFilters) {
           data: null,
           error: getErrorMessage(
             error,
-            'Unable to load visit activities.',
+            'Gagal memuat aktivitas kunjungan.',
           ),
         })
       }

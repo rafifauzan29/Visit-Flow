@@ -9,17 +9,17 @@ export default function ActivitySummary({
 }: ActivitySummaryProps) {
   const items = [
     {
-      label: 'Total visits',
+      label: 'Total kunjungan',
       value: summary.total,
       dot: null,
     },
     {
-      label: 'Visited',
+      label: 'Sudah dikunjungi',
       value: summary.visited,
       dot: 'bg-positive',
     },
     {
-      label: 'Not visited',
+      label: 'Belum dikunjungi',
       value: summary.not_visited,
       dot: 'bg-pending',
     },
@@ -27,7 +27,7 @@ export default function ActivitySummary({
 
   return (
     <section
-      aria-label="Visit summary"
+      aria-label="Ringkasan kunjungan"
       className="grid grid-cols-1 divide-y divide-line rounded-lg border border-line bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0"
     >
       {items.map((item) => (

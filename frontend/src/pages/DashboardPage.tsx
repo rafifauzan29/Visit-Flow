@@ -1,9 +1,7 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import {
   Plus,
-  X,
-  CheckCircle2,
   AlertCircle,
   LoaderCircle,
   RefreshCw,
@@ -17,7 +15,7 @@ import ActivityTable from '../components/ActivityTable'
 import ActivitySkeleton from '../components/ActivitySkeleton'
 import AddActivityModal from '../components/AddActivityModal'
 import Modal from '../components/Modal'
-
+import Toast from '../components/Toast'
 
 import { useActivities } from '../hooks/useActivities'
 import { activitiesApi } from '../api/activities'
@@ -60,6 +58,10 @@ export default function DashboardPage() {
       ? 'NOT_VISITED'
       : 'VISITED'
 
+  const dismissNotice = useCallback(() => {
+    setNotice(null)
+  }, [])
+
   function handleChangeStatus(activity: Activity) {
     setSelectedActivity(activity)
     setMutationError(null)
@@ -80,8 +82,8 @@ export default function DashboardPage() {
 
       setNotice(
         nextStatus === 'VISITED'
-          ? 'Visit marked as visited.'
-          : 'Visit marked as not visited.',
+          ? 'Status berhasil diubah menjadi sudah dikunjungi.'
+          : 'Status berhasil diubah menjadi belum dikunjungi.',
       )
 
       refresh()
@@ -89,7 +91,7 @@ export default function DashboardPage() {
       setMutationError(
         getErrorMessage(
           error,
-          'Unable to update visit status.',
+          'Gagal memperbarui status kunjungan.',
         ),
       )
     } finally {
@@ -102,8 +104,8 @@ export default function DashboardPage() {
 
     setNotice(
       hasFilters
-        ? 'Visit created successfully. Current filters still apply.'
-        : 'Visit created successfully.',
+        ? 'Kunjungan berhasil ditambahkan. Filter saat ini tetap berlaku.'
+        : 'Kunjungan berhasil ditambahkan.',
     )
 
     refresh()
@@ -112,104 +114,109 @@ export default function DashboardPage() {
   return (
     <DashboardLayout>
 
-      {/* Page heading */}
+      {/* Judul halaman */}
       <div className="mb-7">
 
-        <p className="mb-4 text-xs text-muted">
-          Workspace
-          <span className="mx-2 text-zinc-300">/</span>
-          Activities
-        </p>
+        <nav
+          aria-label="Lokasi halaman"
+          className="mb-4 flex items-center gap-2 text-xs text-muted"
+        >
+          <span>Ruang kerja</span>
+
+          <span
+            aria-hidden="true"
+            className="text-zinc-300"
+          >
+            /
+          </span>
+
+          <span
+            aria-current="page"
+            className="font-medium text-ink"
+          >
+            Kunjungan
+          </span>
+        </nav>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
 
           <div>
-            <h1 className="text-[28px] font-semibold tracking-tight">
-              Visit activities
+            <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-[28px]">
+              Aktivitas kunjungan
             </h1>
 
-            <p className="mt-1.5 text-sm text-muted">
-              Plan and track your sales visits.
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              Kelola rencana dan pantau status kunjungan sales.
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="vf-button vf-button-primary"
+            className="vf-button vf-button-primary w-full sm:w-auto"
           >
             <Plus size={16} />
-            New visit
+            Tambah kunjungan
           </button>
 
         </div>
+
       </div>
 
-      {/* Success notification */}
+      {/* Notifikasi keberhasilan */}
       {notice && (
-        <div className="mb-6 flex items-center gap-3 rounded-md border border-green-200 bg-green-50 px-4 py-3">
-
-          <CheckCircle2
-            size={18}
-            className="shrink-0 text-positive"
-          />
-
-          <p
-            role="status"
-            className="flex-1 text-sm text-green-800"
-          >
-            {notice}
-          </p>
-
-          <button
-            type="button"
-            aria-label="Dismiss notification"
-            onClick={() => setNotice(null)}
-            className="rounded p-1 text-green-700 hover:bg-green-100"
-          >
-            <X size={16} />
-          </button>
-
-        </div>
+        <Toast
+          key={notice}
+          message={notice}
+          type="success"
+          onDismiss={dismissNotice}
+        />
       )}
 
-      {/* Filters */}
+      {/* Filter kunjungan */}
       <section
-        aria-label="Activity filters"
-        className="mb-6 border-b border-line pb-6"
+        aria-label="Filter kunjungan"
+        className="mb-6 rounded-lg border border-line bg-white p-4 sm:p-5"
       >
         <ActivityFilters onApply={setFilters} />
       </section>
 
-      {/* Loading, error and content */}
+      {/* Pemuatan data, kesalahan, dan konten utama */}
       {isLoading ? (
+
         <ActivitySkeleton />
+
       ) : error ? (
+
         <div
           role="alert"
           className="flex min-h-64 flex-col items-center justify-center rounded-lg border border-line bg-white px-6 py-10 text-center"
         >
-          <AlertCircle
-            size={25}
-            className="text-muted"
-          />
 
-          <h2 className="mt-4 text-sm font-semibold">
-            Unable to load activities
+          <div className="flex size-11 items-center justify-center rounded-lg border border-line bg-zinc-50 text-muted">
+            <AlertCircle
+              size={22}
+              strokeWidth={1.7}
+            />
+          </div>
+
+          <h2 className="mt-4 text-sm font-semibold text-ink">
+            Gagal memuat kunjungan
           </h2>
 
-          <p className="mt-2 max-w-sm text-sm text-muted">
+          <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
             {error}
           </p>
 
           <div className="mt-5 flex flex-wrap justify-center gap-2">
+
             <button
               type="button"
               onClick={refresh}
               className="vf-button"
             >
               <RefreshCw size={15} />
-              Try again
+              Coba lagi
             </button>
 
             <button
@@ -217,29 +224,46 @@ export default function DashboardPage() {
               onClick={() => window.location.reload()}
               className="vf-button"
             >
-              Reload session
+              Muat ulang sesi
             </button>
+
           </div>
+
         </div>
+
       ) : (
+
         <div className="space-y-7">
 
+          {/* Ringkasan kunjungan */}
           {summary && (
             <ActivitySummary summary={summary} />
           )}
 
-          <section aria-label="Visit activities">
+          {/* Daftar kunjungan */}
+          <section aria-label="Daftar kunjungan">
 
             <div className="mb-3 flex items-center justify-between gap-3">
 
-              <h2 className="text-sm font-semibold">
-                {hasFilters
-                  ? 'Filtered activities'
-                  : 'All activities'}
-              </h2>
+              <div>
+                <h2 className="text-base font-semibold text-ink">
+                  {hasFilters
+                    ? 'Hasil penyaringan'
+                    : 'Semua kunjungan'}
+                </h2>
 
-              <p className="text-xs text-muted">
-                {activities.length} results
+                <p className="mt-1 text-xs text-muted">
+                  {hasFilters
+                    ? 'Menampilkan kunjungan sesuai filter yang diterapkan.'
+                    : 'Daftar rencana dan riwayat kunjungan sales.'}
+                </p>
+              </div>
+
+              <p
+                aria-live="polite"
+                className="shrink-0 text-xs tabular-nums text-muted"
+              >
+                {activities.length} hasil
               </p>
 
             </div>
@@ -253,9 +277,10 @@ export default function DashboardPage() {
           </section>
 
         </div>
+
       )}
 
-      {/* Create visit */}
+      {/* Dialog tambah kunjungan */}
       {showAddModal && (
         <AddActivityModal
           onClose={() => setShowAddModal(false)}
@@ -263,66 +288,127 @@ export default function DashboardPage() {
         />
       )}
 
-      {/* Change status confirmation */}
+      {/* Dialog konfirmasi perubahan status */}
       {selectedActivity && (
         <Modal
-          title="Change visit status"
-          description={`Update the visit status for ${selectedActivity.entity.name}.`}
+          title="Ubah status kunjungan"
+          description={`Perbarui status kunjungan untuk ${selectedActivity.entity.name}.`}
           busy={updating}
           onClose={() => setSelectedActivity(null)}
         >
-          <div className="space-y-4 px-6 py-5">
+
+          <div className="space-y-5 px-6 py-5">
 
             {mutationError && (
-              <p
+              <div
                 role="alert"
-                className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-negative"
+                className="flex items-start gap-2.5 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-negative"
               >
-                {mutationError}
-              </p>
+                <AlertCircle
+                  size={17}
+                  className="mt-0.5 shrink-0"
+                />
+
+                <p>{mutationError}</p>
+              </div>
             )}
 
-            <div className="grid grid-cols-2 divide-x divide-line rounded-md border border-line">
+            {/* Informasi entitas */}
+            <div>
+              <p className="text-xs text-muted">
+                Entitas
+              </p>
+
+              <p className="mt-1.5 text-sm font-semibold text-ink">
+                {selectedActivity.entity.name}
+              </p>
+
+              <p className="mt-1 text-xs text-muted">
+                {selectedActivity.segment}
+                {' · '}
+                {selectedActivity.entity.region}
+              </p>
+            </div>
+
+            {/* Perbandingan status */}
+            <div className="grid grid-cols-2 divide-x divide-line rounded-md border border-line bg-zinc-50/60">
 
               <div className="p-4">
+
                 <p className="text-xs text-muted">
-                  Current status
+                  Status saat ini
                 </p>
 
-                <p className="mt-2 text-sm font-medium">
-                  {selectedActivity.status === 'VISITED'
-                    ? 'Visited'
-                    : 'Not visited'}
-                </p>
+                <div className="mt-2.5 flex items-center gap-2">
+
+                  <span
+                    aria-hidden="true"
+                    className={`size-2 shrink-0 rounded-full ${
+                      selectedActivity.status === 'VISITED'
+                        ? 'bg-positive'
+                        : 'bg-pending'
+                    }`}
+                  />
+
+                  <p
+                    className={`text-sm font-medium ${
+                      selectedActivity.status === 'VISITED'
+                        ? 'text-positive'
+                        : 'text-pending'
+                    }`}
+                  >
+                    {selectedActivity.status === 'VISITED'
+                      ? 'Sudah dikunjungi'
+                      : 'Belum dikunjungi'}
+                  </p>
+
+                </div>
+
               </div>
 
               <div className="p-4">
+
                 <p className="text-xs text-muted">
-                  New status
+                  Status baru
                 </p>
 
-                <p
-                  className={`mt-2 text-sm font-medium ${
-                    nextStatus === 'VISITED'
-                      ? 'text-positive'
-                      : 'text-pending'
-                  }`}
-                >
-                  {nextStatus === 'VISITED'
-                    ? 'Visited'
-                    : 'Not visited'}
-                </p>
+                <div className="mt-2.5 flex items-center gap-2">
+
+                  <span
+                    aria-hidden="true"
+                    className={`size-2 shrink-0 rounded-full ${
+                      nextStatus === 'VISITED'
+                        ? 'bg-positive'
+                        : 'bg-pending'
+                    }`}
+                  />
+
+                  <p
+                    className={`text-sm font-medium ${
+                      nextStatus === 'VISITED'
+                        ? 'text-positive'
+                        : 'text-pending'
+                    }`}
+                  >
+                    {nextStatus === 'VISITED'
+                      ? 'Sudah dikunjungi'
+                      : 'Belum dikunjungi'}
+                  </p>
+
+                </div>
+
               </div>
 
             </div>
 
             <p className="text-xs leading-relaxed text-muted">
-              You can change the status again at any time.
+              Status kunjungan dapat diubah kembali kapan saja.
             </p>
 
           </div>
 
-          <footer className="flex justify-end gap-2 border-t border-line px-6 py-4">
+          {/* Aksi dialog */}
+          <footer className="flex flex-wrap justify-end gap-2 border-t border-line bg-zinc-50/60 px-6 py-4">
 
             <button
               type="button"
@@ -330,7 +416,7 @@ export default function DashboardPage() {
               onClick={() => setSelectedActivity(null)}
               className="vf-button"
             >
-              Cancel
+              Batal
             </button>
 
             <button
@@ -339,6 +425,7 @@ export default function DashboardPage() {
               onClick={confirmStatusChange}
               className="vf-button vf-button-primary"
             >
+
               {updating && (
                 <LoaderCircle
                   size={15}
@@ -346,10 +433,14 @@ export default function DashboardPage() {
                 />
               )}
 
-              {updating ? 'Updating...' : 'Confirm change'}
+              {updating
+                ? 'Memperbarui...'
+                : 'Konfirmasi perubahan'}
+
             </button>
 
           </footer>
+
         </Modal>
       )}
 
