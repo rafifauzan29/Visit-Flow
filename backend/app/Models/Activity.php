@@ -17,7 +17,7 @@ class Activity extends Model
     ];
 
     protected $casts = [
-        'visit_date' => 'date::Y-m-d',
+        'visit_date' => 'date:Y-m-d',
     ];
 
 
