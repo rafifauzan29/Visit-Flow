@@ -1,0 +1,26 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+vendor/
+
+# Database
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Build
+dist/
+backend/public/build/
+backend/public/hot
+
+# Logs
+*.log
+
+# Editor
+.vscode/
+.idea/
